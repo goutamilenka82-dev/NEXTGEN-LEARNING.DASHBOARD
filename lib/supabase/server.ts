@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import type { CookieOptions } from "@supabase/ssr";
 import type { Database } from "@/types/database";
-
 /**
  * Creates a Supabase client scoped to a single Server Component render.
  * Cookie writes are wrapped in try/catch because Server Components are
@@ -20,15 +20,15 @@ export function createClient() {
         getAll() {
           return cookieStore.getAll();
         },
-        setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
-          } catch {
-            // Called from a Server Component — safe to ignore.
-          }
-        },
+        setAll(cookiesToSet: { name: string; value: string; options?: CookieOptions }[]) {
+  try {
+    cookiesToSet.forEach(({ name, value, options }) =>
+      cookieStore.set(name, value, options)
+    );
+  } catch {
+    // Called from a Server Component — safe to ignore.
+  }
+},
       },
     }
   );
